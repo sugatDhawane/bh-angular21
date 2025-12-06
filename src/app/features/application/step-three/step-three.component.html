@@ -1,0 +1,21 @@
+<app-step-tracker></app-step-tracker>
+<div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
+    <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg w-full max-w-md">
+        <h2 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Step 3 — Position</h2>        
+        <form (ngSubmit)="onContinue()" [formGroup]="stepThreeForm" novalidate>
+            <div class="mb-4">
+                <label class="block text-gray-700 dark:text-gray-300 mb-2" for="fullName">Position</label>
+                <input class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:bg-gray-700 dark:border-gray-600 dark:text-white" formControlName="position" placeholder="Position"/>
+                @if(stepThreeForm.controls['position'].touched && stepThreeForm.controls['position'].invalid) {
+                    <div class="text-red-600 text-sm mt-1">Address is required.</div>
+                }
+            </div>
+            @if(errorMessage) {
+                <div class="mb-4 text-red-500">{{ errorMessage }}</div>
+            }
+            <div class="flex justify-end gap-3">
+                <button class="px-4 py-2 rounded-md bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" type="submit">Continue</button>
+            </div>
+        </form>
+    </div>
+</div>
